@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GAMMALEK Admin Dashboard</title>
+
+  <!-- DataTables + Export Buttons -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"/>
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css"/>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7f9fa;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2e3a59;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th {
+      background-color: #2e3a59;
+      color: white;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    /* Mobile responsive (collapsible rows) */
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 1rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        overflow: hidden;
+      }
+
+      td {
+        padding: 0.75rem;
+        position: relative;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.3rem;
+        color: #555;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 GAMMALEK Booking Dashboard</h1>
+    <table id="bookingTable" class="display nowrap">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Message</th>
+          <th>Submitted On</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- JS Inserts Rows -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- JS Includes -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sheetURL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTurWCOhfvTXNjgX2yVZFVkwi07uT1tKHHYfEekM1Iy-oSq6ywp29ElzhfM1lAhGvD994Z5Vu4usPVW/pub?output=csv';
+
+      fetch(sheetURL)
+        .then(response => response.text())
+        .then(csv => {
+          const rows = csv.trim().split('\n').slice(1); // skip header
+          const tableBody = document.getElementById('tableBody');
+
+          rows.forEach(row => {
+            const cols = row.split(',');
+            if (cols.length >= 6) {
+              const tr = document.createElement('tr');
+              cols.forEach((cell, i) => {
+                const td = document.createElement('td');
+                td.textContent = cell;
+                td.setAttribute('data-label', document.querySelectorAll("thead th")[i].innerText);
+                tr.appendChild(td);
+              });
+              tableBody.appendChild(tr);
+            }
+          });
+
+          // Initialize DataTable
+          $('#bookingTable').DataTable({
+            responsive: true,
+            dom: 'Bfrtip',
+            buttons: ['csv', 'print'],
+            order: [[2, 'desc']], // Sort by Date
+            columnDefs: [
+              { targets: [2], type: 'date' } // Ensure proper sorting on Date
+            ]
+          });
+        })
+        .catch(error => {
+          console.error("❌ Failed to load sheet data:", error);
+        });
+    });
+  </script>
+</body>
+</html>

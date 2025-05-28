@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMMALEK | Home</title>
+  <link rel="stylesheet" href="astyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-flex">
+      <div class="top-left">
+        <span>📞 +233 (0) 342 292 679</span>
+        <span>✉️ info@gammalek.com</span>
+      </div>
+      <div class="top-right">
+        <a href="booking.html" class="book-btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-flex">
+      <div class="logo-group">
+        <img src="images/logo.png" alt="GAMMALEK Logo" class="logo-img" />
+        <div class="logo-text">
+          <h1>GAMMAL EK</h1>
+          <p>Accounting, Tax & Corporate Services</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+
+<section class="about-hero parallax-hero">
+  <div class="hero-overlay">
+    <div class="hero-content" data-aos="zoom-in" data-aos-duration="1200">
+      <h1 class="hero-title">About <span class="highlight">GAMMAL EK</span></h1>
+      <p class="hero-subtitle">Excellence in Accounting, Tax & Corporate Services</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="about-content-section" id="about-details">
+  <div class="container" data-aos="fade-up" data-aos-duration="1200">
+    <div class="content-wrapper">
+      <div class="text-column">
+        <h2 class="section-title">
+          <span class="highlight-bar"></span>
+          Who We Are
+        </h2>
+        <p>
+          <strong>GAMMALEK</strong> is a full-service accounting firm with highly qualified staff members.
+          We provide high-quality accounting, tax, and advisory services with a personal touch to a wide
+          range of businesses and individual clients.
+        </p>
+        <p>
+          Proper advice from experienced tax and accounting professionals can help you avoid pitfalls while
+          expanding your business.
+        </p>
+        <p>
+          From the onset, we have made it our mission to be a dependable and knowledgeable business partner
+          to our clients.
+        </p>
+        <p>
+          Our team of professionals is experienced in serving companies expanding their businesses and
+          seeking to establish a subsidiary or presence in Ghana.
+        </p>
+        <p>
+          Our practice primarily focuses on the needs of privately held middle-market companies, their
+          owners, and their management teams.
+        </p>
+      </div>
+      <div class="image-column" data-aos="zoom-in" data-aos-delay="200">
+        <img src="images/133.jpg" alt="GAMMALEK Team" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+<footer class="site-footer" data-aos="fade-up">
+  <div class="footer-container">
+    <!-- Column 1: Logo + Description -->
+    <div class="footer-col">
+      <h2 class="footer-logo"><span>GAMMAL </span>EK</h2>
+      <p>
+        Accounting, Tax & Corporate Services — providing expert solutions to help businesses grow with clarity and compliance.
+      </p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="booking.html">Booking</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <p><strong>Phone:</strong> +233 (0) 342 292 679</p>
+      <p><strong>Email:</strong> info@gammalek.com</p>
+      <p><strong>Location:</strong> Mövenpick Ambassador Hotel, Accra</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 GAMMAL EK. All Rights Reserved. | <span>Techbit </span>Inc</p>
+  </div>
+</footer>
+
+
+  <script>
+    document.querySelector('.hamburger').addEventListener('click', () => {
+      document.querySelector('.nav-menu').classList.toggle('active');
+    });
+
+ 
+
+
+const taglines = [
+  "Accounting Unparalleled.",
+  "Trusted Corporate Solutions.",
+  "Grow Your Business with Confidence.",
+  "Expert Advisory. Personal Touch."
+];
+
+let taglineIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typedText = document.getElementById("typed-text");
+
+function typeTagline() {
+  const current = taglines[taglineIndex];
+  if (isDeleting) {
+    typedText.textContent = current.substring(0, charIndex--);
+  } else {
+    typedText.textContent = current.substring(0, charIndex++);
+  }
+
+  if (!isDeleting && charIndex === current.length) {
+    isDeleting = true;
+    setTimeout(typeTagline, 1500); // Wait before deleting
+    return;
+  }
+
+  if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    taglineIndex = (taglineIndex + 1) % taglines.length;
+  }
+
+  setTimeout(typeTagline, isDeleting ? 50 : 100);
+}
+typeTagline();
+
+
+// Background image slideshow
+let slideIndex = 0;
+const slides = document.querySelectorAll(".bg-slide");
+
+function showSlide() {
+  slides.forEach((slide, index) => {
+    slide.classList.remove("active");
+    if (index === slideIndex) {
+      slide.classList.add("active");
+    }
+  });
+  slideIndex = (slideIndex + 1) % slides.length;
+}
+showSlide();
+setInterval(showSlide, 6000); // Change image every 6s
+
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+
+</body>
+</html>

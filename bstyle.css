@@ -1,0 +1,183 @@
+/* Reset & base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #fff;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Top Bar */
+.top-bar {
+  background: #f9f9f9;
+  border-bottom: 1px solid #e4e4e4;
+  font-size: 0.9rem;
+  padding: 8px 2%;
+}
+
+.top-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.top-left span {
+  margin-right: 20px;
+  color: #666;
+}
+
+.book-btn {
+  background-color: #8BC34A;
+  color: #fff;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 10px rgba(139, 195, 74, 0.3);
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover {
+  background-color: #7CB342;
+  box-shadow: 0 6px 18px rgba(139, 195, 74, 0.4);
+}
+
+/* Hero Section */
+.booking-hero {
+  position: relative;
+  height: 60vh;
+  background: url('https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.booking-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 700px;
+  backdrop-filter: blur(6px);
+  animation: fadeUp 1.5s ease-in-out;
+}
+
+.booking-overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.booking-overlay p {
+  font-size: 1.2rem;
+}
+
+/* Form Section */
+.booking-form-section {
+  padding: 4rem 2rem;
+  background: #f8f8f8;
+}
+
+.form-container {
+  max-width: 600px;
+  background: white;
+  padding: 2rem;
+  margin: 0 auto;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #222;
+  font-size: 1.8rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #5b8c00;
+  box-shadow: 0 0 0 2px rgba(91, 140, 0, 0.2);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.booking-btn {
+  background-color: #5b8c00;
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%;
+}
+
+.booking-btn:hover {
+  background-color: #466e00;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Simple Fade Animation */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-hero {
+    height: auto;
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+
+  .booking-overlay h1 {
+    font-size: 2rem;
+  }
+}
